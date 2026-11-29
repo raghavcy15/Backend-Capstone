@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { listRecipes, getRecipe, createRecipe, updateRecipe, deleteRecipe, reportRecipe } from '../controllers/recipeController.js';
+import { protect } from '../middleware/auth.js';
+const router = Router();
+router.get('/', listRecipes);
+router.get('/:id', getRecipe);
+router.post('/', protect, createRecipe);
+router.put('/:id', protect, updateRecipe);
+router.delete('/:id', protect, deleteRecipe);
+router.post('/:id/report', protect, reportRecipe);
+export default router;

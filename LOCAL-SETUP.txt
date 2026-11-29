@@ -1,0 +1,26 @@
+RECIPEHUB LOCAL DEVELOPMENT SETUP
+=================================
+
+1. Install Node.js 20+ (Node.js 24 is supported) and MongoDB Community Server, or use MongoDB Atlas.
+2. Start MongoDB locally.
+3. In backend/: npm install
+4. In backend/: npm run seed:admin
+5. In backend/: npm run dev
+6. In a second terminal, in frontend/: npm install && npm run dev
+7. Open http://localhost:5173
+
+LOCAL ADMIN ACCOUNT
+Email: admin@recipehub.local
+Password: tdrEUnP_6tQ5vXhQP7nWG$qr
+
+The backend/.env file contains a generated JWT signing secret for local development.
+Do not publish or commit backend/.env. Replace the development credentials and secret
+before deploying the app or sharing it with other people.
+bcryptjs is used instead of native bcrypt, so no bcrypt_lib.node binary is required.
+
+
+ADD SAMPLE RECIPES
+------------------
+After the backend is installed and MongoDB is running, execute this from backend/:
+  npm run seed:recipes
+This safely adds eight starter recipes. Running it again will not duplicate them.
